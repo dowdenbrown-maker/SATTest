@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GCSE German Vocab Test</title>
+  <meta name="claude:search" content="A GCSE German vocabulary quiz covering the exam themes, with Foundation and Higher words. Choose topics, then take multiple-choice or typed tests in either direction, a der/die/das gender test, or flashcards. Shows instant feedback, a score, and a list of words to revise; can read German words aloud. Similar to a vocab flashcard or language-learning drill app.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+
+    <!-- Start screen -->
+    <section id="start-screen">
+      <h1>🇩🇪 GCSE German Vocab</h1>
+      <p class="subtitle">Pick your topics and a test type, then see how many words you know.</p>
+
+      <div class="row-head">
+        <p class="label">Topics</p>
+        <span class="links">
+          <button class="link-btn" id="select-all">All</button> ·
+          <button class="link-btn" id="select-none">None</button>
+        </span>
+      </div>
+      <div id="topic-list" class="topic-list"></div>
+
+      <p class="label">Test type</p>
+      <div class="mode-grid">
+        <label class="mode"><input type="radio" name="mode" value="mc-de-en" checked>
+          <span><b>Multiple choice</b><small>German → English</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="mc-en-de">
+          <span><b>Multiple choice</b><small>English → German</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="type-de-en">
+          <span><b>Type the answer</b><small>German → English</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="type-en-de">
+          <span><b>Type the answer</b><small>English → German (spelling &amp; gender count!)</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="gender">
+          <span><b>der / die / das</b><small>Noun gender test</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="flash">
+          <span><b>Flashcards</b><small>Self-check revision</small></span></label>
+      </div>
+
+      <div class="options">
+        <label>Tier
+          <select id="tier-select">
+            <option value="F">Foundation</option>
+            <option value="H" selected>Higher (all words)</option>
+          </select>
+        </label>
+        <label>Questions
+          <select id="count-select">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="40">40</option>
+            <option value="all">All</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="check"><input type="checkbox" id="mistakes-only">
+        Only words I've got wrong before <span id="mistake-count" class="muted"></span></label>
+
+      <p id="start-error" class="error" hidden></p>
+      <button id="start-btn" class="primary">Start test</button>
+      <button id="reset-btn" class="link-btn small">Clear my saved mistakes</button>
+    </section>
+
+    <!-- Quiz screen -->
+    <section id="quiz-screen" hidden>
+      <div class="quiz-top">
+        <span id="progress-text"></span>
+        <span id="score-text"></span>
+        <button id="quit-btn" class="link-btn">Finish</button>
+      </div>
+      <div class="bar"><div id="progress-bar"></div></div>
+
+      <p id="q-topic" class="topic-tag"></p>
+      <p id="q-instruction" class="instruction"></p>
+      <div class="prompt-row">
+        <h2 id="q-prompt"></h2>
+        <button id="speak-btn" class="speak" title="Hear it in German" aria-label="Hear it in German">🔊</button>
+      </div>
+
+      <div id="choices" class="choices"></div>
+
+      <form id="type-form" hidden autocomplete="off">
+        <input id="type-input" type="text" spellcheck="false" autocapitalize="off">
+        <div class="umlauts">
+          <button type="button" data-ch="ä">ä</button>
+          <button type="button" data-ch="ö">ö</button>
+          <button type="button" data-ch="ü">ü</button>
+          <button type="button" data-ch="ß">ß</button>
+        </div>
+        <button type="submit" class="primary">Check</button>
+      </form>
+
+      <div id="flash-area" hidden>
+        <button id="flip-btn" class="primary">Show answer</button>
+        <div id="flash-grade" hidden>
+          <button id="flash-no" class="bad">✗ Didn't know it</button>
+          <button id="flash-yes" class="good">✓ Knew it</button>
+        </div>
+      </div>
+
+      <div id="feedback" class="feedback" hidden></div>
+      <button id="next-btn" class="primary" hidden>Next →</button>
+    </section>
+
+    <!-- Results screen -->
+    <section id="results-screen" hidden>
+      <h1 id="result-title"></h1>
+      <p id="result-score" class="big-score"></p>
+      <p id="result-msg" class="subtitle"></p>
+      <div id="missed-wrap">
+        <h3>Words to revise</h3>
+        <table id="missed-table"></table>
+      </div>
+      <button id="retry-missed-btn" class="primary">Test me on these again</button>
+      <button id="home-btn" class="secondary">Back to start</button>
+    </section>
+
+  </main>
+  <p class="footer">Vocabulary based on the GCSE German themes (AQA / Edexcel / Eduqas). <a href="../index.html">SAT practice →</a></p>
+
+  <script src="vocab.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
