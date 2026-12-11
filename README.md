@@ -42,3 +42,17 @@ All questions are in `questions.js`. Copy an existing entry and edit it:
 - `style.css`: styling
 - `app.js`: quiz logic (shuffling, checking answers, scoring, results)
 - `questions.js`: the question bank
+
+---
+
+# GCSE German Vocab Test
+
+A second app lives in the `german/` folder. Open `german/index.html` in a browser. Like the SAT app, it needs no install and works offline.
+
+- **About 260 words** across the GCSE themes: family, technology, free time, food, festivals, home and town, social and global issues, travel, school, future plans, plus high-frequency words. Each word is tagged Foundation or Higher.
+- **Six test types:** multiple choice (German→English and English→German), typed answers both ways, a **der/die/das** gender test, and flashcards.
+- Typed German answers are marked on the article (gender) as well as the word. If you can't type ä, ö, ü or ß, use the on-screen buttons or write ae, oe, ue or ss.
+- 🔊 reads the German word aloud, using the browser's German voice.
+- Words you get wrong are saved in the browser. Tick **"Only words I've got wrong before"** to practise just those.
+
+To add words, edit `german/vocab.js`: `["der Hund", "dog", "F"]` (use `/` between accepted English answers; `"H"` = Higher only).
