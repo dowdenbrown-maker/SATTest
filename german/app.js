@@ -75,8 +75,19 @@ function refreshMistakeCount() {
 }
 refreshMistakeCount();
 
+// Two-click confirm (confirm() is blocked in some embedded viewers).
+let resetArmed = null;
 $("reset-btn").onclick = () => {
-  if (confirm("Clear all saved mistakes?")) { saveMistakes({}); refreshMistakeCount(); }
+  const btn = $("reset-btn");
+  if (!resetArmed) {
+    btn.textContent = "Click again to clear all saved mistakes";
+    resetArmed = setTimeout(() => { resetArmed = null; btn.textContent = "Clear my saved mistakes"; }, 3000);
+    return;
+  }
+  clearTimeout(resetArmed); resetArmed = null;
+  saveMistakes({}); refreshMistakeCount();
+  btn.textContent = "Saved mistakes cleared";
+  setTimeout(() => (btn.textContent = "Clear my saved mistakes"), 2000);
 };
 
 function show(screen) {
